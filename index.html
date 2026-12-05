@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MochiTree 鈥?Spatial Soft-Body Installation</title>
+  <title>MochiTree — Spatial Soft-Body Installation</title>
   <script>/* three.js r128 */
 /**
  * @license
@@ -20,10 +20,10 @@
  *
  * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
  */
-!function(t,e){!function t(e,a,n,r){var o=!!(e.Worker&&e.Blob&&e.Promise&&e.OffscreenCanvas&&e.OffscreenCanvasRenderingContext2D&&e.HTMLCanvasElement&&e.HTMLCanvasElement.prototype.transferControlToOffscreen&&e.URL&&e.URL.createObjectURL),i="function"==typeof Path2D&&"function"==typeof DOMMatrix,l=function(){if(!e.OffscreenCanvas)return!1;var t=new OffscreenCanvas(1,1),a=t.getContext("2d");a.fillRect(0,0,1,1);var n=t.transferToImageBitmap();try{a.createPattern(n,"no-repeat")}catch(t){return!1}return!0}();function s(){}function c(t){var n=a.exports.Promise,r=void 0!==n?n:e.Promise;return"function"==typeof r?new r(t):(t(s,s),null)}var h,f,u,d,m,g,p,b,M,v,y,w=(h=l,f=new Map,{transform:function(t){if(h)return t;if(f.has(t))return f.get(t);var e=new OffscreenCanvas(t.width,t.height);return e.getContext("2d").drawImage(t,0,0),f.set(t,e),e},clear:function(){f.clear()}}),x=(m=Math.floor(1e3/60),g={},p=0,"function"==typeof requestAnimationFrame&&"function"==typeof cancelAnimationFrame?(u=function(t){var e=Math.random();return g[e]=requestAnimationFrame((function a(n){p===n||p+m-1<n?(p=n,delete g[e],t()):g[e]=requestAnimationFrame(a)})),e},d=function(t){g[t]&&cancelAnimationFrame(g[t])}):(u=function(t){return setTimeout(t,m)},d=function(t){return clearTimeout(t)}),{frame:u,cancel:d}),C=(v={},function(){if(b)return b;if(!n&&o){var e=["var CONFETTI, SIZE = {}, module = {};","("+t.toString()+")(this, module, true, SIZE);","onmessage = function(msg) {","  if (msg.data.options) {","    CONFETTI(msg.data.options).then(function () {","      if (msg.data.callback) {","        postMessage({ callback: msg.data.callback });","      }","    });","  } else if (msg.data.reset) {","    CONFETTI && CONFETTI.reset();","  } else if (msg.data.resize) {","    SIZE.width = msg.data.resize.width;","    SIZE.height = msg.data.resize.height;","  } else if (msg.data.canvas) {","    SIZE.width = msg.data.canvas.width;","    SIZE.height = msg.data.canvas.height;","    CONFETTI = module.exports.create(msg.data.canvas);","  }","}"].join("\n");try{b=new Worker(URL.createObjectURL(new Blob([e])))}catch(t){return void 0!==typeof console&&"function"==typeof console.warn&&console.warn("馃帄 Could not load worker",t),null}!function(t){function e(e,a){t.postMessage({options:e||{},callback:a})}t.init=function(e){var a=e.transferControlToOffscreen();t.postMessage({canvas:a},[a])},t.fire=function(a,n,r){if(M)return e(a,null),M;var o=Math.random().toString(36).slice(2);return M=c((function(n){function i(e){e.data.callback===o&&(delete v[o],t.removeEventListener("message",i),M=null,w.clear(),r(),n())}t.addEventListener("message",i),e(a,o),v[o]=i.bind(null,{data:{callback:o}})}))},t.reset=function(){for(var e in t.postMessage({reset:!0}),v)v[e](),delete v[e]}}(b)}return b}),I={particleCount:50,angle:90,spread:45,startVelocity:45,decay:.9,gravity:1,drift:0,ticks:200,x:.5,y:.5,shapes:["square","circle"],zIndex:100,colors:["#26ccff","#a25afd","#ff5e7e","#88ff5a","#fcff42","#ffa62d","#ff36ff"],disableForReducedMotion:!1,scalar:1};function T(t,e,a){return function(t,e){return e?e(t):t}(t&&null!=t[e]?t[e]:I[e],a)}function E(t){return t<0?0:Math.floor(t)}function P(t){return parseInt(t,16)}function S(t){return t.map(O)}function O(t){var e=String(t).replace(/[^0-9a-f]/gi,"");return e.length<6&&(e=e[0]+e[0]+e[1]+e[1]+e[2]+e[2]),{r:P(e.substring(0,2)),g:P(e.substring(2,4)),b:P(e.substring(4,6))}}function k(t){t.width=document.documentElement.clientWidth,t.height=document.documentElement.clientHeight}function B(t){var e=t.getBoundingClientRect();t.width=e.width,t.height=e.height}function F(t,e){e.x+=Math.cos(e.angle2D)*e.velocity+e.drift,e.y+=Math.sin(e.angle2D)*e.velocity+e.gravity,e.velocity*=e.decay,e.flat?(e.wobble=0,e.wobbleX=e.x+10*e.scalar,e.wobbleY=e.y+10*e.scalar,e.tiltSin=0,e.tiltCos=0,e.random=1):(e.wobble+=e.wobbleSpeed,e.wobbleX=e.x+10*e.scalar*Math.cos(e.wobble),e.wobbleY=e.y+10*e.scalar*Math.sin(e.wobble),e.tiltAngle+=.1,e.tiltSin=Math.sin(e.tiltAngle),e.tiltCos=Math.cos(e.tiltAngle),e.random=Math.random()+2);var a=e.tick++/e.totalTicks,n=e.x+e.random*e.tiltCos,r=e.y+e.random*e.tiltSin,o=e.wobbleX+e.random*e.tiltCos,l=e.wobbleY+e.random*e.tiltSin;if(t.fillStyle="rgba("+e.color.r+", "+e.color.g+", "+e.color.b+", "+(1-a)+")",t.beginPath(),i&&"path"===e.shape.type&&"string"==typeof e.shape.path&&Array.isArray(e.shape.matrix))t.fill(function(t,e,a,n,r,o,i){var l=new Path2D(t),s=new Path2D;s.addPath(l,new DOMMatrix(e));var c=new Path2D;return c.addPath(s,new DOMMatrix([Math.cos(i)*r,Math.sin(i)*r,-Math.sin(i)*o,Math.cos(i)*o,a,n])),c}(e.shape.path,e.shape.matrix,e.x,e.y,.1*Math.abs(o-n),.1*Math.abs(l-r),Math.PI/10*e.wobble));else if("bitmap"===e.shape.type){var s=Math.PI/10*e.wobble,c=.1*Math.abs(o-n),h=.1*Math.abs(l-r),f=e.shape.bitmap.width*e.scalar,u=e.shape.bitmap.height*e.scalar,d=new DOMMatrix([Math.cos(s)*c,Math.sin(s)*c,-Math.sin(s)*h,Math.cos(s)*h,e.x,e.y]);d.multiplySelf(new DOMMatrix(e.shape.matrix));var m=t.createPattern(w.transform(e.shape.bitmap),"no-repeat");m.setTransform(d),t.globalAlpha=1-a,t.fillStyle=m,t.fillRect(e.x-f/2,e.y-u/2,f,u),t.globalAlpha=1}else if("circle"===e.shape)t.ellipse?t.ellipse(e.x,e.y,Math.abs(o-n)*e.ovalScalar,Math.abs(l-r)*e.ovalScalar,Math.PI/10*e.wobble,0,2*Math.PI):function(t,e,a,n,r,o,i,l,s){t.save(),t.translate(e,a),t.rotate(o),t.scale(n,r),t.arc(0,0,1,i,l,s),t.restore()}(t,e.x,e.y,Math.abs(o-n)*e.ovalScalar,Math.abs(l-r)*e.ovalScalar,Math.PI/10*e.wobble,0,2*Math.PI);else if("star"===e.shape)for(var g=Math.PI/2*3,p=4*e.scalar,b=8*e.scalar,M=e.x,v=e.y,y=5,x=Math.PI/y;y--;)M=e.x+Math.cos(g)*b,v=e.y+Math.sin(g)*b,t.lineTo(M,v),g+=x,M=e.x+Math.cos(g)*p,v=e.y+Math.sin(g)*p,t.lineTo(M,v),g+=x;else t.moveTo(Math.floor(e.x),Math.floor(e.y)),t.lineTo(Math.floor(e.wobbleX),Math.floor(r)),t.lineTo(Math.floor(o),Math.floor(l)),t.lineTo(Math.floor(n),Math.floor(e.wobbleY));return t.closePath(),t.fill(),e.tick<e.totalTicks}function A(t,a){var i,l=!t,s=!!T(a||{},"resize"),h=!1,f=T(a,"disableForReducedMotion",Boolean),u=o&&!!T(a||{},"useWorker")?C():null,d=l?k:B,m=!(!t||!u)&&!!t.__confetti_initialized,g="function"==typeof matchMedia&&matchMedia("(prefers-reduced-motion)").matches;function p(e,a,o){for(var l,s,h,f,u,m=T(e,"particleCount",E),g=T(e,"angle",Number),p=T(e,"spread",Number),b=T(e,"startVelocity",Number),M=T(e,"decay",Number),v=T(e,"gravity",Number),y=T(e,"drift",Number),C=T(e,"colors",S),I=T(e,"ticks",Number),P=T(e,"shapes"),O=T(e,"scalar"),k=!!T(e,"flat"),B=function(t){var e=T(t,"origin",Object);return e.x=T(e,"x",Number),e.y=T(e,"y",Number),e}(e),A=m,R=[],N=t.width*B.x,z=t.height*B.y;A--;)R.push((l={x:N,y:z,angle:g,spread:p,startVelocity:b,color:C[A%C.length],shape:P[(f=0,u=P.length,Math.floor(Math.random()*(u-f))+f)],ticks:I,decay:M,gravity:v,drift:y,scalar:O,flat:k},s=void 0,h=void 0,s=l.angle*(Math.PI/180),h=l.spread*(Math.PI/180),{x:l.x,y:l.y,wobble:10*Math.random(),wobbleSpeed:Math.min(.11,.1*Math.random()+.05),velocity:.5*l.startVelocity+Math.random()*l.startVelocity,angle2D:-s+(.5*h-Math.random()*h),tiltAngle:(.5*Math.random()+.25)*Math.PI,color:l.color,shape:l.shape,tick:0,totalTicks:l.ticks,decay:l.decay,drift:l.drift,random:Math.random()+2,tiltSin:0,tiltCos:0,wobbleX:0,wobbleY:0,gravity:3*l.gravity,ovalScalar:.6,scalar:l.scalar,flat:l.flat}));return i?i.addFettis(R):(i=function(t,e,a,o,i){var l,s,h=e.slice(),f=t.getContext("2d"),u=c((function(e){function c(){l=s=null,f.clearRect(0,0,o.width,o.height),w.clear(),i(),e()}l=x.frame((function e(){!n||o.width===r.width&&o.height===r.height||(o.width=t.width=r.width,o.height=t.height=r.height),o.width||o.height||(a(t),o.width=t.width,o.height=t.height),f.clearRect(0,0,o.width,o.height),(h=h.filter((function(t){return F(f,t)}))).length?l=x.frame(e):c()})),s=c}));return{addFettis:function(t){return h=h.concat(t),u},canvas:t,promise:u,reset:function(){l&&x.cancel(l),s&&s()}}}(t,R,d,a,o),i.promise)}function b(a){var n=f||T(a,"disableForReducedMotion",Boolean),r=T(a,"zIndex",Number);if(n&&g)return c((function(t){t()}));l&&i?t=i.canvas:l&&!t&&(t=function(t){var e=document.createElement("canvas");return e.style.position="fixed",e.style.top="0px",e.style.left="0px",e.style.pointerEvents="none",e.style.zIndex=t,e}(r),document.body.appendChild(t)),s&&!m&&d(t);var o={width:t.width,height:t.height};function b(){if(u){var e={getBoundingClientRect:function(){if(!l)return t.getBoundingClientRect()}};return d(e),void u.postMessage({resize:{width:e.width,height:e.height}})}o.width=o.height=null}function M(){i=null,s&&(h=!1,e.removeEventListener("resize",b)),l&&t&&(document.body.contains(t)&&document.body.removeChild(t),t=null,m=!1)}return u&&!m&&u.init(t),m=!0,u&&(t.__confetti_initialized=!0),s&&!h&&(h=!0,e.addEventListener("resize",b,!1)),u?u.fire(a,o,M):p(a,o,M)}return b.reset=function(){u&&u.reset(),i&&i.reset()},b}function R(){return y||(y=A(null,{useWorker:!0,resize:!0})),y}a.exports=function(){return R().apply(this,arguments)},a.exports.reset=function(){R().reset()},a.exports.create=A,a.exports.shapeFromPath=function(t){if(!i)throw new Error("path confetti are not supported in this browser");var e,a;"string"==typeof t?e=t:(e=t.path,a=t.matrix);var n=new Path2D(e),r=document.createElement("canvas").getContext("2d");if(!a){for(var o,l,s=1e3,c=s,h=s,f=0,u=0,d=0;d<s;d+=2)for(var m=0;m<s;m+=2)r.isPointInPath(n,d,m,"nonzero")&&(c=Math.min(c,d),h=Math.min(h,m),f=Math.max(f,d),u=Math.max(u,m));o=f-c,l=u-h;var g=Math.min(10/o,10/l);a=[g,0,0,g,-Math.round(o/2+c)*g,-Math.round(l/2+h)*g]}return{type:"path",path:e,matrix:a}},a.exports.shapeFromText=function(t){var e,a=1,n="#000000",r='"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "EmojiOne Color", "Android Emoji", "Twemoji Mozilla", "system emoji", sans-serif';"string"==typeof t?e=t:(e=t.text,a="scalar"in t?t.scalar:a,r="fontFamily"in t?t.fontFamily:r,n="color"in t?t.color:n);var o=10*a,i=o+"px "+r,l=new OffscreenCanvas(o,o),s=l.getContext("2d");s.font=i;var c=s.measureText(e),h=Math.ceil(c.actualBoundingBoxRight+c.actualBoundingBoxLeft),f=Math.ceil(c.actualBoundingBoxAscent+c.actualBoundingBoxDescent),u=c.actualBoundingBoxLeft+2,d=c.actualBoundingBoxAscent+2;h+=4,f+=4,(s=(l=new OffscreenCanvas(h,f)).getContext("2d")).font=i,s.fillStyle=n,s.fillText(e,u,d);var m=1/a;return{type:"bitmap",bitmap:l.transferToImageBitmap(),matrix:[m,0,0,m,-h*m/2,-f*m/2]}}}(function(){return void 0!==t?t:"undefined"!=typeof self?self:this||{}}(),e,!1),t.confetti=e.exports}(window,{});
+!function(t,e){!function t(e,a,n,r){var o=!!(e.Worker&&e.Blob&&e.Promise&&e.OffscreenCanvas&&e.OffscreenCanvasRenderingContext2D&&e.HTMLCanvasElement&&e.HTMLCanvasElement.prototype.transferControlToOffscreen&&e.URL&&e.URL.createObjectURL),i="function"==typeof Path2D&&"function"==typeof DOMMatrix,l=function(){if(!e.OffscreenCanvas)return!1;var t=new OffscreenCanvas(1,1),a=t.getContext("2d");a.fillRect(0,0,1,1);var n=t.transferToImageBitmap();try{a.createPattern(n,"no-repeat")}catch(t){return!1}return!0}();function s(){}function c(t){var n=a.exports.Promise,r=void 0!==n?n:e.Promise;return"function"==typeof r?new r(t):(t(s,s),null)}var h,f,u,d,m,g,p,b,M,v,y,w=(h=l,f=new Map,{transform:function(t){if(h)return t;if(f.has(t))return f.get(t);var e=new OffscreenCanvas(t.width,t.height);return e.getContext("2d").drawImage(t,0,0),f.set(t,e),e},clear:function(){f.clear()}}),x=(m=Math.floor(1e3/60),g={},p=0,"function"==typeof requestAnimationFrame&&"function"==typeof cancelAnimationFrame?(u=function(t){var e=Math.random();return g[e]=requestAnimationFrame((function a(n){p===n||p+m-1<n?(p=n,delete g[e],t()):g[e]=requestAnimationFrame(a)})),e},d=function(t){g[t]&&cancelAnimationFrame(g[t])}):(u=function(t){return setTimeout(t,m)},d=function(t){return clearTimeout(t)}),{frame:u,cancel:d}),C=(v={},function(){if(b)return b;if(!n&&o){var e=["var CONFETTI, SIZE = {}, module = {};","("+t.toString()+")(this, module, true, SIZE);","onmessage = function(msg) {","  if (msg.data.options) {","    CONFETTI(msg.data.options).then(function () {","      if (msg.data.callback) {","        postMessage({ callback: msg.data.callback });","      }","    });","  } else if (msg.data.reset) {","    CONFETTI && CONFETTI.reset();","  } else if (msg.data.resize) {","    SIZE.width = msg.data.resize.width;","    SIZE.height = msg.data.resize.height;","  } else if (msg.data.canvas) {","    SIZE.width = msg.data.canvas.width;","    SIZE.height = msg.data.canvas.height;","    CONFETTI = module.exports.create(msg.data.canvas);","  }","}"].join("\n");try{b=new Worker(URL.createObjectURL(new Blob([e])))}catch(t){return void 0!==typeof console&&"function"==typeof console.warn&&console.warn("🎊 Could not load worker",t),null}!function(t){function e(e,a){t.postMessage({options:e||{},callback:a})}t.init=function(e){var a=e.transferControlToOffscreen();t.postMessage({canvas:a},[a])},t.fire=function(a,n,r){if(M)return e(a,null),M;var o=Math.random().toString(36).slice(2);return M=c((function(n){function i(e){e.data.callback===o&&(delete v[o],t.removeEventListener("message",i),M=null,w.clear(),r(),n())}t.addEventListener("message",i),e(a,o),v[o]=i.bind(null,{data:{callback:o}})}))},t.reset=function(){for(var e in t.postMessage({reset:!0}),v)v[e](),delete v[e]}}(b)}return b}),I={particleCount:50,angle:90,spread:45,startVelocity:45,decay:.9,gravity:1,drift:0,ticks:200,x:.5,y:.5,shapes:["square","circle"],zIndex:100,colors:["#26ccff","#a25afd","#ff5e7e","#88ff5a","#fcff42","#ffa62d","#ff36ff"],disableForReducedMotion:!1,scalar:1};function T(t,e,a){return function(t,e){return e?e(t):t}(t&&null!=t[e]?t[e]:I[e],a)}function E(t){return t<0?0:Math.floor(t)}function P(t){return parseInt(t,16)}function S(t){return t.map(O)}function O(t){var e=String(t).replace(/[^0-9a-f]/gi,"");return e.length<6&&(e=e[0]+e[0]+e[1]+e[1]+e[2]+e[2]),{r:P(e.substring(0,2)),g:P(e.substring(2,4)),b:P(e.substring(4,6))}}function k(t){t.width=document.documentElement.clientWidth,t.height=document.documentElement.clientHeight}function B(t){var e=t.getBoundingClientRect();t.width=e.width,t.height=e.height}function F(t,e){e.x+=Math.cos(e.angle2D)*e.velocity+e.drift,e.y+=Math.sin(e.angle2D)*e.velocity+e.gravity,e.velocity*=e.decay,e.flat?(e.wobble=0,e.wobbleX=e.x+10*e.scalar,e.wobbleY=e.y+10*e.scalar,e.tiltSin=0,e.tiltCos=0,e.random=1):(e.wobble+=e.wobbleSpeed,e.wobbleX=e.x+10*e.scalar*Math.cos(e.wobble),e.wobbleY=e.y+10*e.scalar*Math.sin(e.wobble),e.tiltAngle+=.1,e.tiltSin=Math.sin(e.tiltAngle),e.tiltCos=Math.cos(e.tiltAngle),e.random=Math.random()+2);var a=e.tick++/e.totalTicks,n=e.x+e.random*e.tiltCos,r=e.y+e.random*e.tiltSin,o=e.wobbleX+e.random*e.tiltCos,l=e.wobbleY+e.random*e.tiltSin;if(t.fillStyle="rgba("+e.color.r+", "+e.color.g+", "+e.color.b+", "+(1-a)+")",t.beginPath(),i&&"path"===e.shape.type&&"string"==typeof e.shape.path&&Array.isArray(e.shape.matrix))t.fill(function(t,e,a,n,r,o,i){var l=new Path2D(t),s=new Path2D;s.addPath(l,new DOMMatrix(e));var c=new Path2D;return c.addPath(s,new DOMMatrix([Math.cos(i)*r,Math.sin(i)*r,-Math.sin(i)*o,Math.cos(i)*o,a,n])),c}(e.shape.path,e.shape.matrix,e.x,e.y,.1*Math.abs(o-n),.1*Math.abs(l-r),Math.PI/10*e.wobble));else if("bitmap"===e.shape.type){var s=Math.PI/10*e.wobble,c=.1*Math.abs(o-n),h=.1*Math.abs(l-r),f=e.shape.bitmap.width*e.scalar,u=e.shape.bitmap.height*e.scalar,d=new DOMMatrix([Math.cos(s)*c,Math.sin(s)*c,-Math.sin(s)*h,Math.cos(s)*h,e.x,e.y]);d.multiplySelf(new DOMMatrix(e.shape.matrix));var m=t.createPattern(w.transform(e.shape.bitmap),"no-repeat");m.setTransform(d),t.globalAlpha=1-a,t.fillStyle=m,t.fillRect(e.x-f/2,e.y-u/2,f,u),t.globalAlpha=1}else if("circle"===e.shape)t.ellipse?t.ellipse(e.x,e.y,Math.abs(o-n)*e.ovalScalar,Math.abs(l-r)*e.ovalScalar,Math.PI/10*e.wobble,0,2*Math.PI):function(t,e,a,n,r,o,i,l,s){t.save(),t.translate(e,a),t.rotate(o),t.scale(n,r),t.arc(0,0,1,i,l,s),t.restore()}(t,e.x,e.y,Math.abs(o-n)*e.ovalScalar,Math.abs(l-r)*e.ovalScalar,Math.PI/10*e.wobble,0,2*Math.PI);else if("star"===e.shape)for(var g=Math.PI/2*3,p=4*e.scalar,b=8*e.scalar,M=e.x,v=e.y,y=5,x=Math.PI/y;y--;)M=e.x+Math.cos(g)*b,v=e.y+Math.sin(g)*b,t.lineTo(M,v),g+=x,M=e.x+Math.cos(g)*p,v=e.y+Math.sin(g)*p,t.lineTo(M,v),g+=x;else t.moveTo(Math.floor(e.x),Math.floor(e.y)),t.lineTo(Math.floor(e.wobbleX),Math.floor(r)),t.lineTo(Math.floor(o),Math.floor(l)),t.lineTo(Math.floor(n),Math.floor(e.wobbleY));return t.closePath(),t.fill(),e.tick<e.totalTicks}function A(t,a){var i,l=!t,s=!!T(a||{},"resize"),h=!1,f=T(a,"disableForReducedMotion",Boolean),u=o&&!!T(a||{},"useWorker")?C():null,d=l?k:B,m=!(!t||!u)&&!!t.__confetti_initialized,g="function"==typeof matchMedia&&matchMedia("(prefers-reduced-motion)").matches;function p(e,a,o){for(var l,s,h,f,u,m=T(e,"particleCount",E),g=T(e,"angle",Number),p=T(e,"spread",Number),b=T(e,"startVelocity",Number),M=T(e,"decay",Number),v=T(e,"gravity",Number),y=T(e,"drift",Number),C=T(e,"colors",S),I=T(e,"ticks",Number),P=T(e,"shapes"),O=T(e,"scalar"),k=!!T(e,"flat"),B=function(t){var e=T(t,"origin",Object);return e.x=T(e,"x",Number),e.y=T(e,"y",Number),e}(e),A=m,R=[],N=t.width*B.x,z=t.height*B.y;A--;)R.push((l={x:N,y:z,angle:g,spread:p,startVelocity:b,color:C[A%C.length],shape:P[(f=0,u=P.length,Math.floor(Math.random()*(u-f))+f)],ticks:I,decay:M,gravity:v,drift:y,scalar:O,flat:k},s=void 0,h=void 0,s=l.angle*(Math.PI/180),h=l.spread*(Math.PI/180),{x:l.x,y:l.y,wobble:10*Math.random(),wobbleSpeed:Math.min(.11,.1*Math.random()+.05),velocity:.5*l.startVelocity+Math.random()*l.startVelocity,angle2D:-s+(.5*h-Math.random()*h),tiltAngle:(.5*Math.random()+.25)*Math.PI,color:l.color,shape:l.shape,tick:0,totalTicks:l.ticks,decay:l.decay,drift:l.drift,random:Math.random()+2,tiltSin:0,tiltCos:0,wobbleX:0,wobbleY:0,gravity:3*l.gravity,ovalScalar:.6,scalar:l.scalar,flat:l.flat}));return i?i.addFettis(R):(i=function(t,e,a,o,i){var l,s,h=e.slice(),f=t.getContext("2d"),u=c((function(e){function c(){l=s=null,f.clearRect(0,0,o.width,o.height),w.clear(),i(),e()}l=x.frame((function e(){!n||o.width===r.width&&o.height===r.height||(o.width=t.width=r.width,o.height=t.height=r.height),o.width||o.height||(a(t),o.width=t.width,o.height=t.height),f.clearRect(0,0,o.width,o.height),(h=h.filter((function(t){return F(f,t)}))).length?l=x.frame(e):c()})),s=c}));return{addFettis:function(t){return h=h.concat(t),u},canvas:t,promise:u,reset:function(){l&&x.cancel(l),s&&s()}}}(t,R,d,a,o),i.promise)}function b(a){var n=f||T(a,"disableForReducedMotion",Boolean),r=T(a,"zIndex",Number);if(n&&g)return c((function(t){t()}));l&&i?t=i.canvas:l&&!t&&(t=function(t){var e=document.createElement("canvas");return e.style.position="fixed",e.style.top="0px",e.style.left="0px",e.style.pointerEvents="none",e.style.zIndex=t,e}(r),document.body.appendChild(t)),s&&!m&&d(t);var o={width:t.width,height:t.height};function b(){if(u){var e={getBoundingClientRect:function(){if(!l)return t.getBoundingClientRect()}};return d(e),void u.postMessage({resize:{width:e.width,height:e.height}})}o.width=o.height=null}function M(){i=null,s&&(h=!1,e.removeEventListener("resize",b)),l&&t&&(document.body.contains(t)&&document.body.removeChild(t),t=null,m=!1)}return u&&!m&&u.init(t),m=!0,u&&(t.__confetti_initialized=!0),s&&!h&&(h=!0,e.addEventListener("resize",b,!1)),u?u.fire(a,o,M):p(a,o,M)}return b.reset=function(){u&&u.reset(),i&&i.reset()},b}function R(){return y||(y=A(null,{useWorker:!0,resize:!0})),y}a.exports=function(){return R().apply(this,arguments)},a.exports.reset=function(){R().reset()},a.exports.create=A,a.exports.shapeFromPath=function(t){if(!i)throw new Error("path confetti are not supported in this browser");var e,a;"string"==typeof t?e=t:(e=t.path,a=t.matrix);var n=new Path2D(e),r=document.createElement("canvas").getContext("2d");if(!a){for(var o,l,s=1e3,c=s,h=s,f=0,u=0,d=0;d<s;d+=2)for(var m=0;m<s;m+=2)r.isPointInPath(n,d,m,"nonzero")&&(c=Math.min(c,d),h=Math.min(h,m),f=Math.max(f,d),u=Math.max(u,m));o=f-c,l=u-h;var g=Math.min(10/o,10/l);a=[g,0,0,g,-Math.round(o/2+c)*g,-Math.round(l/2+h)*g]}return{type:"path",path:e,matrix:a}},a.exports.shapeFromText=function(t){var e,a=1,n="#000000",r='"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "EmojiOne Color", "Android Emoji", "Twemoji Mozilla", "system emoji", sans-serif';"string"==typeof t?e=t:(e=t.text,a="scalar"in t?t.scalar:a,r="fontFamily"in t?t.fontFamily:r,n="color"in t?t.color:n);var o=10*a,i=o+"px "+r,l=new OffscreenCanvas(o,o),s=l.getContext("2d");s.font=i;var c=s.measureText(e),h=Math.ceil(c.actualBoundingBoxRight+c.actualBoundingBoxLeft),f=Math.ceil(c.actualBoundingBoxAscent+c.actualBoundingBoxDescent),u=c.actualBoundingBoxLeft+2,d=c.actualBoundingBoxAscent+2;h+=4,f+=4,(s=(l=new OffscreenCanvas(h,f)).getContext("2d")).font=i,s.fillStyle=n,s.fillText(e,u,d);var m=1/a;return{type:"bitmap",bitmap:l.transferToImageBitmap(),matrix:[m,0,0,m,-h*m/2,-f*m/2]}}}(function(){return void 0!==t?t:"undefined"!=typeof self?self:this||{}}(),e,!1),t.confetti=e.exports}(window,{});
 //# sourceMappingURL=/sm/0e9ac22f62a550282b886b288da51d7892173a94bbd286c2ffc6e7b881509c88.map
 </script>
-  <!-- 鎵嬪娍杩借釜闇€瑕佹憚鍍忓ご涓庢ā鍨嬫枃浠讹紝鍗曟枃浠跺垎浜増涓嶅唴缃紝鎸夐挳浼氳嚜鍔ㄩ殣钘?-->
+  <!-- 手势追踪需要摄像头与模型文件，单文件分享版不内置，按钮会自动隐藏 -->
   <style>
     :root {
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1421,14 +1421,14 @@
 
   <!-- Left-Edge Haute-Couture Color Symphony Selector -->
   <aside id="couturePaletteDock" aria-label="Haute Color Palettes">
-    <button type="button" class="couture-orb-btn active" data-palette="0" data-tip="鐨囧绁栨瘝缁?路 Imperial Emerald" aria-label="Imperial Emerald & Champagne" style="background: radial-gradient(circle at 32% 28%, #fff4d2 0%, #ffdf7d 34%, #149968 72%, #e63b60 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="1" data-tip="妫遍暅鏋佸厜 路 Vision Prismatic" aria-label="VisionOS Prismatic Aurora" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #6ee2ff 32%, #a366ff 68%, #ff63a5 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="2" data-tip="缁孩閹忛噾 路 Cartier Rouge" aria-label="Cartier Rouge & Gold" style="background: radial-gradient(circle at 32% 28%, #fff3df 0%, #fbd271 35%, #e63958 72%, #611126 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="3" data-tip="鍐版櫠绮夐捇 路 Sakura Ros茅" aria-label="Sakura Rose & Diamond" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ffa8cb 38%, #b598ff 74%, #c7527e 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="4" data-tip="鍐板窛闈掗噾 路 Nordic Celadon" aria-label="Nordic Glacier & Celadon" style="background: radial-gradient(circle at 32% 28%, #f2fbff 0%, #52e5c7 38%, #168aad 74%, #0c3b66 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="5" data-tip="浜兘閲戠當 路 Kyoto Kinpaku" aria-label="Kyoto Sunset & Kinpaku" style="background: radial-gradient(circle at 32% 28%, #fff5e0 0%, #ffe57f 35%, #e65c35 72%, #4eb86b 100%);"></button>
+    <button type="button" class="couture-orb-btn active" data-palette="0" data-tip="皇家祖母绿 · Imperial Emerald" aria-label="Imperial Emerald & Champagne" style="background: radial-gradient(circle at 32% 28%, #fff4d2 0%, #ffdf7d 34%, #149968 72%, #e63b60 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="1" data-tip="棱镜极光 · Vision Prismatic" aria-label="VisionOS Prismatic Aurora" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #6ee2ff 32%, #a366ff 68%, #ff63a5 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="2" data-tip="绯红鎏金 · Cartier Rouge" aria-label="Cartier Rouge & Gold" style="background: radial-gradient(circle at 32% 28%, #fff3df 0%, #fbd271 35%, #e63958 72%, #611126 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="3" data-tip="冰晶粉钻 · Sakura Rosé" aria-label="Sakura Rose & Diamond" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ffa8cb 38%, #b598ff 74%, #c7527e 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="4" data-tip="冰川青金 · Nordic Celadon" aria-label="Nordic Glacier & Celadon" style="background: radial-gradient(circle at 32% 28%, #f2fbff 0%, #52e5c7 38%, #168aad 74%, #0c3b66 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="5" data-tip="京都金箔 · Kyoto Kinpaku" aria-label="Kyoto Sunset & Kinpaku" style="background: radial-gradient(circle at 32% 28%, #fff5e0 0%, #ffe57f 35%, #e65c35 72%, #4eb86b 100%);"></button>
     <span class="couture-dock-sep" aria-hidden="true"></span>
-    <button type="button" id="autoSymphonyBtn" data-tip="娴佸厜浜ゅ搷 路 Auto Color Symphony" aria-label="Auto Color Symphony">
+    <button type="button" id="autoSymphonyBtn" data-tip="流光交响 · Auto Color Symphony" aria-label="Auto Color Symphony">
       <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
     </button>
   </aside>
@@ -1599,12 +1599,12 @@
     </div>
 
     <div class="aurora-swatch-row">
-      <button type="button" class="aurora-swatch-btn active" data-aurora="0" data-tip="鐨囧绁栨瘝缁? aria-label="Imperial Emerald" style="background: linear-gradient(135deg, #0b5d42, #ffdf7d, #e63b60);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="1" data-tip="妫遍暅鏋佸厜" aria-label="Vision Prismatic" style="background: linear-gradient(135deg, #1ec8b6, #a366ff, #ff63a5);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="2" data-tip="缁孩閹忛噾" aria-label="Cartier Rouge" style="background: linear-gradient(135deg, #8c1836, #e63958, #fbd271);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="3" data-tip="鍐版櫠绮夐捇" aria-label="Sakura Rose" style="background: linear-gradient(135deg, #c7527e, #ffa8cb, #b598ff);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="4" data-tip="鍐板窛闈掗噾" aria-label="Nordic Celadon" style="background: linear-gradient(135deg, #0c3b66, #52e5c7, #ffe699);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="5" data-tip="浜兘閲戠當" aria-label="Kyoto Kinpaku" style="background: linear-gradient(135deg, #e65c35, #ffe57f, #4eb86b);"></button>
+      <button type="button" class="aurora-swatch-btn active" data-aurora="0" data-tip="皇家祖母绿" aria-label="Imperial Emerald" style="background: linear-gradient(135deg, #0b5d42, #ffdf7d, #e63b60);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="1" data-tip="棱镜极光" aria-label="Vision Prismatic" style="background: linear-gradient(135deg, #1ec8b6, #a366ff, #ff63a5);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="2" data-tip="绯红鎏金" aria-label="Cartier Rouge" style="background: linear-gradient(135deg, #8c1836, #e63958, #fbd271);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="3" data-tip="冰晶粉钻" aria-label="Sakura Rose" style="background: linear-gradient(135deg, #c7527e, #ffa8cb, #b598ff);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="4" data-tip="冰川青金" aria-label="Nordic Celadon" style="background: linear-gradient(135deg, #0c3b66, #52e5c7, #ffe699);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="5" data-tip="京都金箔" aria-label="Kyoto Kinpaku" style="background: linear-gradient(135deg, #e65c35, #ffe57f, #4eb86b);"></button>
     </div>
 
     <div class="weather-pill-grid">
@@ -1738,7 +1738,7 @@
   <!-- Minimalist Stationery Composer Modal -->
   <div id="cardStudioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Note Studio">
     <form id="cardStudioForm" class="couture-stationery" data-paper="custard">
-      <div class="wax-seal-medallion" id="composerSealPreview">鉁?/div>
+      <div class="wax-seal-medallion" id="composerSealPreview">✦</div>
       <div class="paper-swatch-row">
         <div class="paper-dots">
           <button type="button" class="paper-dot active" data-paper-pick="custard" aria-label="Custard" style="background: #faecb8;"></button>
@@ -1751,9 +1751,9 @@
         </button>
       </div>
 
-      <input id="cardToInput" class="card-input-line" type="text" maxlength="28" placeholder="鈾? aria-label="Recipient" />
-      <textarea id="cardBodyInput" class="card-textarea" maxlength="160" placeholder="鉁? aria-label="Message"></textarea>
-      <input id="cardFromInput" class="card-input-line" style="text-align: right;" type="text" maxlength="24" placeholder="鈥? aria-label="Sender" />
+      <input id="cardToInput" class="card-input-line" type="text" maxlength="28" placeholder="♡" aria-label="Recipient" />
+      <textarea id="cardBodyInput" class="card-textarea" maxlength="160" placeholder="✦" aria-label="Message"></textarea>
+      <input id="cardFromInput" class="card-input-line" style="text-align: right;" type="text" maxlength="24" placeholder="—" aria-label="Sender" />
 
       <div class="card-footer-actions">
         <button type="button" id="cardStudioCloseBtn" class="icon-circle-btn" aria-label="Close">
@@ -1769,7 +1769,7 @@
   <!-- Minimalist Stationery Reader Modal -->
   <div id="cardViewerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Note Viewer">
     <div id="cardViewerSheet" class="couture-stationery" data-paper="custard">
-      <div class="wax-seal-medallion" id="viewerSealEmblem">鉁?/div>
+      <div class="wax-seal-medallion" id="viewerSealEmblem">✦</div>
       <div id="viewerToText" style="font-weight: 600; font-size: 14.5px; margin-bottom: 8px;"></div>
       <div id="viewerBodyText" style="font-size: 15px; line-height: 1.72; min-height: 72px; white-space: pre-wrap;"></div>
       <div id="viewerFromText" style="text-align: right; font-style: italic; margin-top: 10px; font-size: 13.5px;"></div>
@@ -1978,7 +1978,7 @@
       })();
 
       // =========================================================================
-      // 3. Exact 1:1 Mochi Frog 9-Frame 360掳 Turntable Atlas & Eye Rig
+      // 3. Exact 1:1 Mochi Frog 9-Frame 360° Turntable Atlas & Eye Rig
       //    (Scaled 0.5x from Webpage 1's 900x920 -> 450x460 per cell in 3x3 Atlas!)
       // =========================================================================
       const CELL_W = 450;
@@ -1986,7 +1986,7 @@
       const SCALE_RIG = 0.5;
       const MAX_EYE_OFFSET = 7.4 * SCALE_RIG;
 
-      // Exact measured 3D eye coordinates from Webpage 1 across 0掳 (Back) -> 90掳 (Side) -> 180掳 (Front)
+      // Exact measured 3D eye coordinates from Webpage 1 across 0° (Back) -> 90° (Side) -> 180° (Front)
       const TURN_EYE_TABLE = [
         { angle: 0.0,   re: [567.5, 120.8, 3.8,   14.2, 0.0],   le: [0.0,   0.0,   0.0,   0.0,  0.0] },
         { angle: 22.5,  re: [560.2, 120.8, 3.8,   14.2, 0.0],   le: [0.0,   0.0,   0.0,   0.0,  0.0] },
@@ -2012,7 +2012,7 @@
       ].map((id) => document.getElementById(id));
       const hoodImgEl = document.getElementById('sp-hood');
 
-      // Single 3x3 GPU Texture Atlas (1350 x 1380) shared across all 64鈥?08 Mochi Frogs!
+      // Single 3x3 GPU Texture Atlas (1350 x 1380) shared across all 64–108 Mochi Frogs!
       const atlasCanvas = document.createElement('canvas');
       atlasCanvas.width = CELL_W * 3;
       atlasCanvas.height = CELL_H * 3;
@@ -2177,7 +2177,7 @@
           swatches: ['#611126', '#E63958', '#FBD271', '#F49368', '#0F4733']
         },
         {
-          name: 'Sakura Ros茅 & Frosted Diamond',
+          name: 'Sakura Rosé & Frosted Diamond',
           skyTop: '#0f091a', skyMid: '#211532', auroraA: '#ffa8cb', auroraB: '#b598ff', auroraC: '#ffe299',
           foliage: ['#3b2357', '#c7527e', '#ffa8cb', '#b598ff', '#ffe299', '#ffffff'],
           ribbons: ['#ffc2dc', '#c4b5fd', '#ffe8a3'],
@@ -3032,9 +3032,9 @@
       worldPivot.add(snowGlobeMesh);
 
       // =========================================================================
-      // 6. Custom 1:1 Photorealistic 360掳 Turntable + GPU Rheological Mochi Frog Shader!
-      //    - Uses the exact 9 turntable frames from Webpage 1 (0掳 Back -> 180掳 Front)
-      //    - Dynamically selects & interpolates viewing angle per ornament around 360掳
+      // 6. Custom 1:1 Photorealistic 360° Turntable + GPU Rheological Mochi Frog Shader!
+      //    - Uses the exact 9 turntable frames from Webpage 1 (0° Back -> 180° Front)
+      //    - Dynamically selects & interpolates viewing angle per ornament around 360°
       //    - Applies Webpage 1's volume-preserving belly squish + pendular foot sway!
       // =========================================================================
       const mochiQuadGeo = new THREE.PlaneGeometry(0.76, 0.78, 10, 18);
@@ -3111,7 +3111,7 @@
               float c = mod(idx, 3.0);
               float r = floor(idx / 3.0);
               vec2 local = vec2(vUv.x, 1.0 - vUv.y);
-              // Keep frame 8 (180掳 Front) and frame 0 (0掳 Back) unflipped so crossed-arm overlap never jumps!
+              // Keep frame 8 (180° Front) and frame 0 (0° Back) unflipped so crossed-arm overlap never jumps!
               if (flip > 0.5 && idx > 0.5 && idx < 7.5) {
                 local.x = 1.0 - local.x;
               }
@@ -3287,7 +3287,7 @@
           velZ: fromNozzle ? (Math.random() - 0.5) * 3.8 : 0,
           hopOffset: 0,
           hopVel: fromNozzle ? 2.4 : 0,
-          spinAngle: fromNozzle ? Math.PI : 0, // Extrudes facing back (0掳), spins 180掳 to front on landing!
+          spinAngle: fromNozzle ? Math.PI : 0, // Extrudes facing back (0°), spins 180° to front on landing!
           spinTarget: 0,
           wavePhase: Math.random() * Math.PI * 2,
           flightT: fromNozzle ? 0.0 : 1.0,
@@ -3480,10 +3480,10 @@
       const greetingCards3D = [];
       const greetingCardHits = [];
       const CARD_TEMPLATES = [
-        { to: 'To You', body: 'May your winter stay soft, bright, and unhurried.', from: '鉁?, paper: 'custard' },
-        { to: '鈾?, body: 'Starlight on the boughs, warmth on the mirror lake.', from: 'Yours', paper: 'blush' },
+        { to: 'To You', body: 'May your winter stay soft, bright, and unhurried.', from: '✦', paper: 'custard' },
+        { to: '♡', body: 'Starlight on the boughs, warmth on the mirror lake.', from: 'Yours', paper: 'blush' },
         { to: 'Dear Friend', body: 'Wishing you gentle days and luminous nights ahead.', from: 'With Warmth', paper: 'mint' },
-        { to: 'Winter Solstice', body: 'Every small light gathered in the dark shines for you.', from: '鉁?, paper: 'velvet' }
+        { to: 'Winter Solstice', body: 'Every small light gathered in the dark shines for you.', from: '✦', paper: 'velvet' }
       ];
 
       function loadUserCards() {
@@ -4208,39 +4208,39 @@
       // Apple visionOS Floating Micro-HUD Tooltip Wiring
       const hudTipEl = document.getElementById('appleHudTooltip');
       const TIP_DICTIONARY = {
-        'Toggle Bar': '鐏靛姩鎺у埗宀?路 Island',
-        'Organic Hang': '鑷劧鍨傚潬 路 Organic',
-        'Symmetric Grid': '榛勯噾闃靛垪 路 Symmetry',
-        'Tower Stack': '鍙犲彔楂樺 路 Tower',
-        'Harmonic Wave': '澶氱背璇洪煶娴?路 Wave',
-        'Circle Gathering': '绡濈伀鑼朵細 路 Gathering',
-        'Compose Note': '涔﹀啓鐏紗淇?路 Note',
-        'Read Notes': '灞曡蹇冩効绗?路 Read',
-        'Rheology & Atmosphere': '楂樼骇璋冭壊涓庢祦鍙樺 路 Atelier',
-        'Breeze': '寰杞绘媯 路 Breeze',
-        'Hand Tracking': '绌洪棿鎵嬪娍璇嗗埆 路 Hand',
-        'Upload Artwork': '鎸傝浇鐢讳綔 路 Gallery',
-        'Capture Frame': '鍏歌棌鑹烘湳娴锋姤 路 Poster',
-        'Audio': '姘存櫠鍏煶鐩掗煶鏁?路 Audio',
-        'Dispense One': '鎸ゅ嚭涓€鍙蒋钀屾寕浠?路 Dispense',
-        'Dispense Cascade': '鍗佽繛缂ょ悍绀艰禐 路 Cascade',
-        'Tree': '楂樺畾鏉惧 路 Couture Tree',
-        'Heart': '鐠€鐠ㄥ績褰?路 Heart',
-        'Mirror Lake': '榛戞洔闀滄箹 路 Mirror Lake',
-        'Constellation': '鐠€鐠ㄦ槦浜?路 Nebula',
-        'Orbit': '鏄熺幆杞ㄩ亾 路 Orbit',
-        'Signature Gaze': '缁忓吀鍧忕瑧 路 Signature',
-        'Joyful Gaze': '娌绘剤绗戦 路 Joyful',
-        'Serene Gaze': '闈欒哀寰喓 路 Serene',
-        'Original Mochi': '鍘熷懗濂堕粍閲?路 Custard',
-        'Celadon Glaze': '闈掔摲鎶硅尪閲?路 Celadon',
-        'Amber Glaze': '鐒︾硸鐞ョ弨閲?路 Amber',
-        'Velvet Glaze': '涓濈粧鑾撴灉閲?路 Velvet',
-        'Standard': '鍏ㄦ櫙鏍囧噯闀?路 35mm',
-        'Low Angle': '浠拌鍓у満闀?路 24mm',
-        'Macro': '寰窛鐗瑰啓闀?路 85mm',
-        'Crystal Dome': '姘存櫠闆悆绌归《 路 Dome',
-        'Music Box': '鑷姩鍏煶鐩掓紨濂?路 Carol'
+        'Toggle Bar': '灵动控制岛 · Island',
+        'Organic Hang': '自然垂坠 · Organic',
+        'Symmetric Grid': '黄金阵列 · Symmetry',
+        'Tower Stack': '叠叠高塔 · Tower',
+        'Harmonic Wave': '多米诺音浪 · Wave',
+        'Circle Gathering': '篝火茶会 · Gathering',
+        'Compose Note': '书写火漆信 · Note',
+        'Read Notes': '展读心愿笺 · Read',
+        'Rheology & Atmosphere': '高级调色与流变学 · Atelier',
+        'Breeze': '微风轻拂 · Breeze',
+        'Hand Tracking': '空间手势识别 · Hand',
+        'Upload Artwork': '挂载画作 · Gallery',
+        'Capture Frame': '典藏艺术海报 · Poster',
+        'Audio': '水晶八音盒音效 · Audio',
+        'Dispense One': '挤出一只软萌挂件 · Dispense',
+        'Dispense Cascade': '十连缤纷礼赞 · Cascade',
+        'Tree': '高定松塔 · Couture Tree',
+        'Heart': '璀璨心形 · Heart',
+        'Mirror Lake': '黑曜镜湖 · Mirror Lake',
+        'Constellation': '璀璨星云 · Nebula',
+        'Orbit': '星环轨道 · Orbit',
+        'Signature Gaze': '经典坏笑 · Signature',
+        'Joyful Gaze': '治愈笑颜 · Joyful',
+        'Serene Gaze': '静谧微醺 · Serene',
+        'Original Mochi': '原味奶黄釉 · Custard',
+        'Celadon Glaze': '青瓷抹茶釉 · Celadon',
+        'Amber Glaze': '焦糖琥珀釉 · Amber',
+        'Velvet Glaze': '丝绒莓果釉 · Velvet',
+        'Standard': '全景标准镜 · 35mm',
+        'Low Angle': '仰视剧场镜 · 24mm',
+        'Macro': '微距特写镜 · 85mm',
+        'Crystal Dome': '水晶雪球穹顶 · Dome',
+        'Music Box': '自动八音盒演奏 · Carol'
       };
 
       function showHudTip(el) {
@@ -4476,9 +4476,9 @@
       cardStudioForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const entry = create3DHangingGreetingCard({
-          to: cardToInput.value.trim() || '鈾?,
-          body: cardBodyInput.value.trim() || '鉁?,
-          from: cardFromInput.value.trim() || '鈥?,
+          to: cardToInput.value.trim() || '♡',
+          body: cardBodyInput.value.trim() || '✦',
+          from: cardFromInput.value.trim() || '—',
           paper: draftPaper,
           userCreated: true
         });
@@ -4503,7 +4503,7 @@
         cardViewerSheet.setAttribute('data-paper', d.paper || 'custard');
         document.getElementById('viewerToText').textContent = d.to;
         document.getElementById('viewerBodyText').textContent = d.body;
-        document.getElementById('viewerFromText').textContent = `鈥?${d.from}`;
+        document.getElementById('viewerFromText').textContent = `— ${d.from}`;
         document.getElementById('viewerIndexText').textContent = `${safe + 1}/${greetingCards3D.length}`;
         cardStudioModal.classList.remove('open');
         cardViewerModal.classList.add('open');
@@ -5131,7 +5131,7 @@
 
         worldPivot.updateMatrixWorld();
 
-        // Update All 64鈥?08 1:1 Mochi Frog Ornaments (360掳 Turntable Angle + Rheological Squish!)
+        // Update All 64–108 1:1 Mochi Frog Ornaments (360° Turntable Angle + Rheological Squish!)
         const stiffness = 135 + state.wiggleTempo * 195;
         const damping = 11.5 - state.bounciness * 7.6;
         const wiggleFreq = 2.4 + state.wiggleTempo * 3.8;
@@ -5206,7 +5206,7 @@
           const organicRoll = (state.nailongPose === 'hang' && nonTree < 0.3) ? Math.sin(i * 2.1) * 0.05 : 0;
           m.rig.billboard.rotation.set(0, worldBillboardYaw - state.yaw, m.angZ + idleRoll + organicRoll);
 
-          // Compute Exact 360掳 Turntable Frame Index [0..8] + Horizontal Mirroring!
+          // Compute Exact 360° Turntable Frame Index [0..8] + Horizontal Mirroring!
           const localOutYaw = Math.atan2(m.curPos.x, m.curPos.z) + (inPartySeat && state.gatherBlend > 0.5 ? Math.PI : 0);
           const frogWorldYaw = localOutYaw + state.yaw + m.spinAngle;
           const fx = Math.sin(frogWorldYaw);
@@ -5215,7 +5215,7 @@
           // Dot with camera direction V = (vx, vz) and screen-right R = (vz, -vx)
           const dotFV = clamp(fx * vx + fz * vz, -1, 1);
           const dotFRight = fx * vz - fz * vx;
-          const angleDeg = Math.acos(clamp(-dotFV, -1, 1)) * (180 / Math.PI); // 0掳 Back -> 90掳 Side -> 180掳 Front
+          const angleDeg = Math.acos(clamp(-dotFV, -1, 1)) * (180 / Math.PI); // 0° Back -> 90° Side -> 180° Front
 
           const u = m.rig.shaderMat.uniforms;
           u.uAngleIdx.value = clamp(angleDeg / 22.5, 0.0, 8.0);
