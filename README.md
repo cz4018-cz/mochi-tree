@@ -1,4 +1,7 @@
 # MochiTree
 
-64 鍙夯钖潚铔欑殑 3D 绌洪棿瑁呯疆椤碉紙鍗曟枃浠剁増锛夈€?
-鍦ㄧ嚎娴忚锛歨ttps://xjsbx8.github.io/mochi-tree/
+64 只麻薯青蛙的 3D 空间装置页（单文件版，无需联网）。
+
+在线浏览：https://cz4018-cz.github.io/mochi-tree/
+
+原作者：https://github.com/xjsbx8/mochi-tree
